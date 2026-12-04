@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # local env skips the Host check so TVs can use any LAN IP; app builds no absolute URLs
+      APP_ENV: local
+      APP_KEY: ${APP_KEY:?set APP_KEY in .env}
+      DATABASE_URL: postgres://hotel:${DB_PASSWORD:-hotel}@db/hotel
+    volumes:
+      - storage:/srv/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/up"]
+      interval: 30s
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hotel}
+      POSTGRES_DB: hotel
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  storage:

@@ -1,0 +1,15 @@
+/app
+*.exe
+/node_modules
+/.vite
+/public/build
+/public/hot
+/bootstrap/ssr
+.env
+/storage/framework/air
+/storage/framework/air-queue
+.claude/settings.local.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

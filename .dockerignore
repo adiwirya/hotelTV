@@ -1,0 +1,11 @@
+.git
+.env
+.agents
+node_modules
+app
+app.exe
+public/build
+public/hot
+bootstrap/ssr
+storage/framework/air
+storage/framework/air-queue
